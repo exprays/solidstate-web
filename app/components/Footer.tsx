@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { Database, Sparkle, FlameKindling, BookOpen, Mail } from 'lucide-react';
+import Image from 'next/image';
 
 export const Footer = () => {
   const footerLinks = {
@@ -51,7 +52,7 @@ export const Footer = () => {
           <div className="lg:col-span-2">
             <div className="flex items-center space-x-3 mb-4">
               <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shadow-lg">
-                <Database className="w-6 h-6 text-primary-foreground" />
+                <Image src="/solidstate-logo.jpeg" alt="SolidState Logo" width={40} height={40} className='rounded-lg'/>
               </div>
               <span className="text-2xl font-bold text-foreground">SolidState</span>
             </div>

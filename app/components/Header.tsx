@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { Button } from './ui/button';
 import { Database, Menu, X } from 'lucide-react';
+import Image from 'next/image';
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -40,7 +42,7 @@ export const Header = () => {
             onClick={() => scrollToSection('hero')}
           >
             <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shadow-lg">
-              <Database className="w-6 h-6 text-primary-foreground" />
+              <Image src="/solidstate-logo.jpeg" alt="SolidState Logo" width={40} height={40} className='rounded-lg'/>
             </div>
             <span className="text-xl md:text-2xl font-bold text-foreground">
               SolidState
@@ -49,24 +51,12 @@ export const Header = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <button
-              onClick={() => scrollToSection('features')}
+            <Link
+              href="/docs"
               className="text-foreground/80 hover:text-primary font-medium transition-colors"
             >
-              Features
-            </button>
-            <button
-              onClick={() => scrollToSection('how-it-works')}
-              className="text-foreground/80 hover:text-primary font-medium transition-colors"
-            >
-              How It Works
-            </button>
-            <button
-              onClick={() => scrollToSection('install')}
-              className="text-foreground/80 hover:text-primary font-medium transition-colors"
-            >
-              Install
-            </button>
+              Docs
+            </Link>
             <Button
               onClick={() => window.open('https://github.com', '_blank')}
               className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg"
@@ -92,24 +82,13 @@ export const Header = () => {
         {mobileMenuOpen && (
           <div className="md:hidden pb-4 animate-fade-in">
             <nav className="flex flex-col space-y-3">
-              <button
-                onClick={() => scrollToSection('features')}
+              <Link
+                href="/docs"
+                onClick={() => setMobileMenuOpen(false)}
                 className="text-left px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted rounded-lg transition-colors"
               >
-                Features
-              </button>
-              <button
-                onClick={() => scrollToSection('how-it-works')}
-                className="text-left px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted rounded-lg transition-colors"
-              >
-                How It Works
-              </button>
-              <button
-                onClick={() => scrollToSection('install')}
-                className="text-left px-4 py-2 text-foreground/80 hover:text-primary hover:bg-muted rounded-lg transition-colors"
-              >
-                Install
-              </button>
+                Docs
+              </Link>
               <Button
                 onClick={() => window.open('https://github.com', '_blank')}
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg"
