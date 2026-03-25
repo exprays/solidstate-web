@@ -53,44 +53,23 @@ export const Hero = () => {
             <span className="text-secondary font-semibold">RACK protocol</span>
           </p>
 
-          {/* Docker Command Terminal */}
-          <div className="max-w-4xl">
-            <div className="code-block rounded-xl overflow-hidden shadow-2xl border-2 border-primary/30">
-              <div className="flex items-center justify-between px-6 py-4 bg-foreground/5 border-b border-border">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-destructive"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                </div>
-                <span className="text-sm text-muted-foreground">Terminal</span>
-                <div className="w-20"></div>
-              </div>
-              <div className="px-6 py-4 font-mono text-sm text-foreground/80 bg-black/30">
-                <div className="flex items-center space-x-2">
-                  <span className="text-primary">$</span>
-                  <span className='text-gray-400'>{dockerCommand}</span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between px-6 py-3 border-t border-border bg-foreground/5">
-                <span className="text-xs text-muted-foreground">Copy the command</span>
-                <button
-                  onClick={copyToClipboard}
-                  className="flex items-center space-x-2 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-md transition-colors text-sm"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="w-4 h-4" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-4 h-4" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
+          {/* Paste Command */}
+          <div className="max-w-2xl">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/70 bg-background/80 px-4 py-3 backdrop-blur-sm shadow-lg">
+              <code className="font-mono text-sm sm:text-base text-foreground/90 break-all">
+                {dockerCommand}
+              </code>
+              <button
+                onClick={copyToClipboard}
+                className="shrink-0 rounded-md p-2 text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors"
+                aria-label="Copy install command"
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              </button>
             </div>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Paste this in your terminal to start a node quickly.
+            </p>
           </div>
 
           {/* Stats */}

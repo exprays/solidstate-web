@@ -65,11 +65,11 @@ export const HowItWorks = () => {
                     key={index}
                     className="bg-card border-2 border-primary/20 relative overflow-hidden"
                   >
-                    <CardContent className="p-6">
+                    <CardContent className="p-6 pt-4">
                       <div className="absolute top-4 right-4 text-4xl font-bold text-primary/10">
                         {step.step}
                       </div>
-                      <div className="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10">
+                      <div className="mb-4 mt-1 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10">
                         <IconComponent className="w-6 h-6 text-primary" />
                       </div>
                       <h3 className="text-lg font-semibold text-foreground mb-2">
