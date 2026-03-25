@@ -56,7 +56,7 @@ export const Features = () => {
         {/* Section Header */}
         <div className="text-center mb-16 md:mb-20">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 md:mb-6">
-            Built for <span className="gradient-text">Production Scale</span>
+            Built for <span className="text-orange-500">Production Scale</span>
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Enterprise-grade features designed for developers who demand reliability,

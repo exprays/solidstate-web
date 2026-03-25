@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Card, CardContent } from './ui/card';
-import { Rocket } from 'lucide-react';
+import { Rocket, Cloud, Globe2, Database, Sparkles, BadgeCheck } from 'lucide-react';
 import { Button } from './ui/button';
 import { DottedMap } from './ui/dotted-map';
 
@@ -26,19 +25,16 @@ export const Install = () => {
             <Rocket className="w-8 h-8 text-primary" />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 md:mb-6">
-            Get Started in <span className="gradient-text">Minutes</span>
+            Get Started in <span className="text-orange-500">Minutes</span>
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Deploy a production-ready distributed key-value store with just a few commands.
-            No complex setup required.
+            Deploy globally with consensus-backed replication and edge-friendly reads.
           </p>
         </div>
 
         {/* Get Started in Minutes */}
         <div className="max-w-5xl mx-auto">
-          <p className="text-sm md:text-base text-muted-foreground mb-6 text-center">
-            Deploy globally with consensus-backed replication and edge-friendly reads.
-          </p>
+
           <div className="w-full h-[260px] md:h-[340px]">
             <DottedMap
               className="text-foreground/35"
@@ -50,31 +46,74 @@ export const Install = () => {
           </div>
 
           {/* Quick Start CTA */}
-          <div className="mt-12 md:mt-16 text-center">
-            <Card className="bg-gradient-to-br from-primary/10 to-secondary/10 border-2 border-primary/20">
-              <CardContent className="p-8 md:p-12">
-                <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                  Ready to get started?
+          <div className="mt-12 md:mt-16">
+            <div className="relative overflow-hidden rounded-3xl border border-orange-400/40 bg-gradient-to-br from-orange-500 via-orange-500 to-orange-600 text-white">
+              <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,0.32)_1px,transparent_1px)] [background-size:10px_10px]" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_80%,rgba(255,255,255,0.35),transparent_42%)]" />
+
+              <div className="relative px-6 py-14 md:px-12 md:py-20 text-center">
+                <div className="hidden md:block">
+                  <div className="absolute left-8 top-10 rounded-2xl border border-white/35 bg-white/10 p-3 rotate-[-10deg]">
+                    <Cloud className="w-5 h-5 text-white/90" />
+                  </div>
+                  <div className="absolute left-20 top-28 rounded-2xl border border-white/35 bg-white/10 p-3 rotate-[8deg]">
+                    <Sparkles className="w-5 h-5 text-white/90" />
+                  </div>
+                  <div className="absolute right-12 top-14 rounded-2xl border border-white/35 bg-white/10 p-3 rotate-[12deg]">
+                    <Globe2 className="w-5 h-5 text-white/90" />
+                  </div>
+                  <div className="absolute right-20 top-30 rounded-2xl border border-white/35 bg-white/10 p-3 rotate-[-14deg]">
+                    <Database className="w-5 h-5 text-white/90" />
+                  </div>
+                </div>
+
+                <h3 className="text-4xl md:text-6xl font-bold tracking-tight mb-5">
+                  Build without boundaries
                 </h3>
-                <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-                  Join thousands of developers using SolidState for reliable, fault-tolerant distributed storage.
+                <p className="text-white/90 text-lg md:text-2xl max-w-3xl mx-auto leading-relaxed mb-10">
+                  Join thousands of developers using SolidState globally. Start building for
+                  free with low-latency reads and durable, consensus-backed storage.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Button
                     onClick={() => window.open('https://github.com', '_blank')}
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground"
+                    className="rounded-full bg-white text-teal-400 hover:bg-white/50 px-8 py-6 text-lg font-semibold cursor-pointer"
                   >
-                    View on GitHub
+                    Start building for free
                   </Button>
                   <Button
-                    variant="outline"
                     onClick={() => window.open('https://docs.example.com', '_blank')}
+                    className="rounded-full border border-white/40 bg-white/15 text-white hover:bg-white/25 px-8 py-6 text-lg font-semibold cursor-pointer"
                   >
-                    Read Documentation
+                    View docs
                   </Button>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+
+              <div className="relative border-t border-white/20 bg-orange-600/60 overflow-hidden">
+                <div className="cta-marquee-track px-4 py-3 text-sm md:text-base text-white/95 whitespace-nowrap">
+                  <span className="cta-marquee-item">
+                    <BadgeCheck className="w-4 h-4" /> Predictable pricing without surprises
+                  </span>
+                  <span className="cta-marquee-item">
+                    <BadgeCheck className="w-4 h-4" /> Battle-tested infrastructure powering millions
+                  </span>
+                  <span className="cta-marquee-item">
+                    <BadgeCheck className="w-4 h-4" /> Deploy globally with minimal latency
+                  </span>
+                  <span className="cta-marquee-item" aria-hidden="true">
+                    <BadgeCheck className="w-4 h-4" /> Predictable pricing without surprises
+                  </span>
+                  <span className="cta-marquee-item" aria-hidden="true">
+                    <BadgeCheck className="w-4 h-4" /> Battle-tested infrastructure powering millions
+                  </span>
+                  <span className="cta-marquee-item" aria-hidden="true">
+                    <BadgeCheck className="w-4 h-4" /> Deploy globally with minimal latency
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

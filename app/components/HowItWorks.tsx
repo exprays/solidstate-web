@@ -37,12 +37,16 @@ export const HowItWorks = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 md:py-32 bg-muted/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="how-it-works" className="relative overflow-hidden py-20 md:py-32 bg-background">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 opacity-25 bg-[radial-gradient(#ed641e_1px,transparent_1px)] bg-size-[14px_14px]" />
+      </div>
+
+      <div className="relative container mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center mb-16 md:mb-20">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 md:mb-6">
-            How <span className="gradient-text">SolidState</span> Works
+            How <span className="text-orange-500">SolidState</span> Works
           </h2>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Understand the consensus-driven architecture that powers fault-tolerant,
@@ -54,7 +58,7 @@ export const HowItWorks = () => {
         <div className="max-w-6xl mx-auto mb-16 md:mb-20">
           <div className="relative">
             {/* Connection Lines - Hidden on mobile */}
-            <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-primary via-secondary to-primary opacity-30 transform -translate-y-1/2"></div>
+            <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-linear-to-r from-primary via-secondary to-primary opacity-30 transform -translate-y-1/2"></div>
 
             {/* Steps */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 relative z-10">
