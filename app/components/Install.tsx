@@ -1,66 +1,21 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { Card, CardContent } from './ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import { Copy, Check, Rocket } from 'lucide-react';
+import { Rocket } from 'lucide-react';
 import { Button } from './ui/button';
+import { DottedMap } from './ui/dotted-map';
 
 export const Install = () => {
-  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
-
-  const copyToClipboard = (text: string, index: number) => {
-    navigator.clipboard.writeText(text);
-    setCopiedIndex(index);
-    setTimeout(() => setCopiedIndex(null), 2000);
-  };
-
-  const codeSnippets = {
-    install: `# Install via cargo
-cargo install solidstate
-
-# Or build from source
-git clone https://github.com/your-org/solidstate
-cd solidstate
-cargo build --release`,
-
-    config: `# config.toml
-[cluster]
-node_id = "node-1"
-listen_addr = "0.0.0.0:7000"
-peers = [
-  "node-2:7000",
-  "node-3:7000"
-]
-
-[storage]
-data_dir = "./data"
-snapshot_interval = 1000
-
-[rack]
-max_message_size = 10485760  # 10MB
-compression = true`,
-
-    usage: `use solidstate::{Client, RackConfig};
-
-#[tokio::main]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // Initialize client
-    let client = Client::connect("localhost:7000").await?;
-
-    // Write operation
-    client.put("user:1234", b"John Doe").await?;
-
-    // Read operation
-    let value = client.get("user:1234").await?;
-    println!("Value: {:?}", value);
-
-    // Delete operation
-    client.delete("user:1234").await?;
-
-    Ok(())
-}`,
-  };
+  const markers = [
+    { lat: 37.7749, lng: -122.4194, pulse: true, size: 0.7 },
+    { lat: 40.7128, lng: -74.006, pulse: true, size: 0.7 },
+    { lat: 51.5072, lng: -0.1276, pulse: true, size: 0.7 },
+    { lat: 48.8566, lng: 2.3522, pulse: true, size: 0.7 },
+    { lat: 28.6139, lng: 77.209, pulse: true, size: 0.7 },
+    { lat: 35.6762, lng: 139.6503, pulse: true, size: 0.7 },
+    { lat: -33.8688, lng: 151.2093, pulse: true, size: 0.7 },
+  ];
 
   return (
     <section id="install" className="py-20 md:py-32 bg-background">
@@ -79,117 +34,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
           </p>
         </div>
 
-        {/* Installation Steps */}
+        {/* Get Started in Minutes */}
         <div className="max-w-5xl mx-auto">
-          <Tabs defaultValue="install" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 mb-8 h-auto p-1 bg-muted">
-              <TabsTrigger value="install" className="text-sm md:text-base py-3">
-                Installation
-              </TabsTrigger>
-              <TabsTrigger value="config" className="text-sm md:text-base py-3">
-                Configuration
-              </TabsTrigger>
-              <TabsTrigger value="usage" className="text-sm md:text-base py-3">
-                Usage
-              </TabsTrigger>
-            </TabsList>
-
-            {/* Install Tab */}
-            <TabsContent value="install">
-              <Card className="border-2 border-primary/20">
-                <CardContent className="p-6 md:p-8">
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Choose your preferred installation method:
-                  </p>
-                  <div className="relative">
-                    <pre className="code-block rounded-lg p-4 overflow-x-auto text-sm text-foreground/80">
-                      {codeSnippets.install}
-                    </pre>
-                    <button
-                      onClick={() => copyToClipboard(codeSnippets.install, 0)}
-                      className="absolute top-4 right-4 flex items-center space-x-2 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-md transition-colors text-sm"
-                    >
-                      {copiedIndex === 0 ? (
-                        <>
-                          <Check className="w-4 h-4" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Config Tab */}
-            <TabsContent value="config">
-              <Card className="border-2 border-primary/20">
-                <CardContent className="p-6 md:p-8">
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Create a configuration file (config.toml):
-                  </p>
-                  <div className="relative">
-                    <pre className="code-block rounded-lg p-4 overflow-x-auto text-sm text-foreground/80">
-                      {codeSnippets.config}
-                    </pre>
-                    <button
-                      onClick={() => copyToClipboard(codeSnippets.config, 1)}
-                      className="absolute top-4 right-4 flex items-center space-x-2 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-md transition-colors text-sm"
-                    >
-                      {copiedIndex === 1 ? (
-                        <>
-                          <Check className="w-4 h-4" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Usage Tab */}
-            <TabsContent value="usage">
-              <Card className="border-2 border-primary/20">
-                <CardContent className="p-6 md:p-8">
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Quick usage example in Rust:
-                  </p>
-                  <div className="relative">
-                    <pre className="code-block rounded-lg p-4 overflow-x-auto text-sm text-foreground/80">
-                      {codeSnippets.usage}
-                    </pre>
-                    <button
-                      onClick={() => copyToClipboard(codeSnippets.usage, 2)}
-                      className="absolute top-4 right-4 flex items-center space-x-2 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-md transition-colors text-sm"
-                    >
-                      {copiedIndex === 2 ? (
-                        <>
-                          <Check className="w-4 h-4" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-4 h-4" />
-                          <span>Copy</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
+          <p className="text-sm md:text-base text-muted-foreground mb-6 text-center">
+            Deploy globally with consensus-backed replication and edge-friendly reads.
+          </p>
+          <div className="w-full h-[260px] md:h-[340px]">
+            <DottedMap
+              className="text-foreground/35"
+              dotColor="currentColor"
+              markerColor="hsl(var(--primary))"
+              markers={markers}
+              pulse
+            />
+          </div>
 
           {/* Quick Start CTA */}
           <div className="mt-12 md:mt-16 text-center">

@@ -86,36 +86,6 @@ export const HowItWorks = () => {
           </div>
         </div>
 
-        {/* Technical Details */}
-        <div className="max-w-4xl mx-auto">
-          <Card className="bg-card border-2 border-primary/20 overflow-hidden">
-            <CardContent className="p-8 md:p-12">
-              <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
-                Technical Architecture
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                  <h4 className="font-semibold text-foreground mb-3">Raft Consensus</h4>
-                  <ul className="space-y-2 text-muted-foreground text-sm">
-                    <li>• Leader election with automatic failover</li>
-                    <li>• Log replication for consistency</li>
-                    <li>• Membership changes without downtime</li>
-                    <li>• Partition tolerance</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-foreground mb-3">RACK Protocol</h4>
-                  <ul className="space-y-2 text-muted-foreground text-sm">
-                    <li>• Binary serialization format</li>
-                    <li>• Zero-copy operations</li>
-                    <li>• Optional compression</li>
-                    <li>• Message framing & error handling</li>
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </section>
   );

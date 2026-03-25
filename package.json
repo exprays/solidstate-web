@@ -17,6 +17,7 @@
     "postprocessing": "^6.39.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "svg-dotted-map": "^2.0.1",
     "tailwind-merge": "^3.5.0",
     "three": "^0.183.2"
   },
